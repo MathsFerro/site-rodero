@@ -1,8 +1,7 @@
 import { QuoteForm } from '@/components/QuoteForm';
 import { Button, Container, SectionTitle } from '@/components/ui';
 import { contact } from '@/data/contact';
-import { quoteForm, quoteSection } from '@/data/quote';
-import { serviceTitles } from '@/data/services';
+import { quoteForm, quoteSection, quoteServiceOptions } from '@/data/quote';
 
 export function QuoteSection() {
   return (
@@ -14,13 +13,14 @@ export function QuoteSection() {
         <div className="absolute inset-0 bg-[radial-gradient(circle,var(--color-accent)_1px,transparent_1px)] [background-size:22px_22px] opacity-25" />
       </div>
       <Container className="relative grid items-center gap-12 py-16 sm:py-20 lg:grid-cols-2 lg:gap-20 lg:py-24">
-        <div>
+        <div className="text-center lg:text-left">
           <SectionTitle
             id="quote-title"
             eyebrow={quoteSection.eyebrow}
             title={quoteSection.title}
             description={quoteSection.description}
             tone="light"
+            align="responsive"
           />
           <Button href={quoteSection.cta.href} size="lg" className="mt-8">
             {quoteSection.cta.label}
@@ -28,7 +28,7 @@ export function QuoteSection() {
         </div>
         <QuoteForm
           content={quoteForm}
-          serviceOptions={serviceTitles}
+          serviceOptions={quoteServiceOptions}
           whatsappPhone={contact.whatsapp}
           className="mx-auto w-full max-w-md lg:mr-0"
         />

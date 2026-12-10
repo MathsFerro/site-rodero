@@ -8,9 +8,18 @@ type SectionTitleProps = {
   /** Trecho do título destacado em azul. */
   highlight?: string;
   description?: string;
-  align?: 'left' | 'center';
+  /** `responsive`: centralizado até `lg`, à esquerda a partir dele. */
+  align?: TitleAlign;
   tone?: 'light' | 'dark';
   className?: string;
+};
+
+type TitleAlign = 'left' | 'center' | 'responsive';
+
+const alignClasses: Record<TitleAlign, string> = {
+  left: '',
+  center: 'mx-auto text-center',
+  responsive: 'mx-auto text-center lg:mx-0 lg:text-left',
 };
 
 function renderTitle(title: string, highlight: string | undefined, highlightClass: string) {
@@ -39,7 +48,7 @@ export function SectionTitle({
   const isLight = tone === 'light';
 
   return (
-    <div className={cn('max-w-2xl', align === 'center' && 'mx-auto text-center', className)}>
+    <div className={cn('max-w-2xl', alignClasses[align], className)}>
       {eyebrow && (
         <p
           className={cn(

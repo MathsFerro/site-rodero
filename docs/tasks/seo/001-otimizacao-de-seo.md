@@ -6,7 +6,7 @@
 
 ## Descrição
 
-Aplicar técnicas de SEO para que o site da Rodero seja bem indexado e apareça bem colocado no Google, principalmente em buscas locais (ex.: "conserto de notebook em <cidade>"). Complementa o SEO básico da `home-page/011` (title, description e Open Graph já existem no `index.html`) com dados estruturados, arquivos de rastreamento, HTML pré-renderizado e boas práticas de conteúdo e performance.
+Aplicar técnicas de SEO para que o site da Rodero seja bem indexado e apareça bem colocado no Google, principalmente em buscas locais (ex.: "conserto de notebook em São Paulo"). Complementa o SEO básico da `home-page/011` (title, description e Open Graph já existem no `index.html`) com dados estruturados, arquivos de rastreamento, HTML pré-renderizado e boas práticas de conteúdo e performance.
 
 ## Design de referência
 
@@ -27,7 +27,7 @@ Consulte [architecture.md](../../architecture.md).
   - `public/robots.txt` (com link para o sitemap)
   - `public/sitemap.xml`
   - `public/og-image.webp|jpg` (1200×630) — placeholder até chegar a imagem definitiva
-  - `vite.config.ts`: prerender/SSG da home e injeção do JSON-LD no HTML no build (A definir: plugin a usar)
+  - `vite.config.ts`: prerender/SSG da home e injeção do JSON-LD no HTML no build (aprovado pelo usuário; plugin a escolher na implementação, ex.: `vite-plugin-prerender` ou `vite-react-ssg`)
 
 ## Reutilização
 
@@ -55,7 +55,7 @@ function buildLocalBusinessSchema(input: {
 ## Dados
 
 - **Tipos em `src/domain/`:** `SeoConfig` (`siteUrl`, `title`, `description`, `keywords`, `areaServed`, `ogImage`, `geo?`).
-- **Conteúdo em `src/data/`:** `seo.ts` com placeholders marcados `// TODO: ver TODO.md` (domínio, cidade/bairros atendidos, coordenadas, imagem OG).
+- **Conteúdo em `src/data/`:** `seo.ts` com `siteUrl: 'https://www.roderoinformatica.com/'` e `areaServed: São Paulo, SP`. Placeholders marcados `// TODO: ver TODO.md` só para bairros atendidos, coordenadas e imagem OG.
 - Horário de atendimento no JSON-LD (`openingHoursSpecification`): A definir (hoje é texto livre em `contact.businessHours`; pode exigir um formato estruturado).
 - Nenhum texto, link ou contato fixo dentro de componentes ou da função de schema.
 
@@ -64,7 +64,7 @@ function buildLocalBusinessSchema(input: {
 - [ ] HTML entregue ao Google já contém o conteúdo da home (prerender), não só `<div id="root">`
 - [ ] JSON-LD presente no HTML do build e válido
 - [ ] `robots.txt` e `sitemap.xml` acessíveis na raiz do site
-- [ ] URL canônica única (sem duplicidade com/sem `www` / barra final)
+- [ ] URL canônica única: `https://www.roderoinformatica.com/` (com `www` e barra final, igual em canonical, `og:url`, sitemap e JSON-LD)
 - [ ] Revisão de conteúdo: um único `h1` com serviço + região; `h2`/`h3` descritivos com termos que o cliente busca ("conserto de notebook", "formatação de computador", "manutenção de impressora")
 - [ ] `alt` descritivo em todas as imagens; nomes de arquivo de imagem descritivos
 - [ ] Core Web Vitals: imagens `.webp` com `width`/`height`, `loading="lazy"` fora da dobra, `fetchpriority="high"` na imagem principal do hero, fontes com `font-display: swap`
@@ -94,9 +94,9 @@ function buildLocalBusinessSchema(input: {
 - [ ] `index.html` com canonical, `og:url`, `og:image`, Twitter Card e `meta robots`
 - [ ] JSON-LD `LocalBusiness` válido no [Teste de resultados avançados](https://search.google.com/test/rich-results) e no validator.schema.org
 - [ ] `robots.txt` e `sitemap.xml` em `public/` e presentes no `dist/` após o build
-- [ ] HTML do `dist/index.html` contém o texto da home (prerender), se aprovado
+- [ ] HTML do `dist/index.html` contém o texto da home (prerender)
 - [ ] Lighthouse (mobile): SEO ≥ 95, Performance ≥ 90, Acessibilidade ≥ 95
-- [ ] Pendências novas (domínio, cidade, imagem OG, coordenadas) registradas no `TODO.md`
+- [ ] Pendências novas (bairros atendidos, imagem OG, coordenadas) registradas no `TODO.md`
 - [ ] `npm run lint` e `npm run build` sem erros
 
 ## Fora do escopo
@@ -105,14 +105,14 @@ function buildLocalBusinessSchema(input: {
 - Reescrever os textos do site além de ajustes de headings/alt/palavras-chave aprovados.
 - Criar novas páginas, rotas ou blog.
 - Configurar domínio, hospedagem, HTTPS ou redirecionamentos no servidor.
-- Criar/verificar contas reais no Google Search Console, Google Analytics ou Perfil da Empresa no Google (apenas documentar o passo a passo nas notas).
+- Criar/verificar contas reais no Google Search Console, Google Analytics ou Perfil da Empresa no Google (https://www.google.com/business/). Apenas documentar o passo a passo nas notas; o endereço e o telefone do perfil devem ser idênticos aos de `src/data/contact.ts` e do JSON-LD.
 - Anúncios pagos (Google Ads) e link building.
 - Mudar `src/components/`, `src/sections/` ou `src/hooks/` exceto para corrigir `alt`, headings ou atributos de imagem.
 
 ## Dependências
 
 - `home-page/011` (montagem da home e SEO básico)
-- Domínio definido (ver `TODO.md`) para canonical, `og:url` e sitemap — até lá, placeholder
+- Domínio definido: `https://www.roderoinformatica.com/` (região: São Paulo, SP). O redirecionamento de sem-`www` para `www` é feito na hospedagem (fora do escopo).
 
 ## Notas da implementação
 

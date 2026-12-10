@@ -8,7 +8,7 @@ type HeroSlideProps = {
 
 export function HeroSlide({ slide }: HeroSlideProps) {
   return (
-    <div className="relative flex min-h-[34rem] items-center overflow-hidden bg-linear-to-br from-ink via-ink-soft to-primary-dark py-20 sm:min-h-[38rem] lg:min-h-[42rem]">
+    <div className="relative flex min-h-[34rem] items-center overflow-hidden bg-linear-to-br from-ink via-ink-soft to-primary py-20 sm:min-h-[38rem] lg:min-h-[42rem]">
       {slide.image && (
         <img
           src={slide.image}

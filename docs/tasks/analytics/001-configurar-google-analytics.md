@@ -21,7 +21,8 @@ Consulte [architecture.md](../../architecture.md).
 - **Arquivos previstos:**
   - `src/lib/analytics.ts`: `initAnalytics(measurementId)` (injeta o `gtag.js` e chama `gtag('config', ...)`) e `trackEvent(name, params?)` (não faz nada se o GA não estiver carregado)
   - `src/domain/analytics.ts`: tipo `AnalyticsEvent` (nomes de eventos permitidos e parâmetros)
-  - `src/data/analytics.ts`: constantes com os nomes dos eventos (ex.: `whatsapp_click`, `phone_click`, `quote_form_submit`)
+  - `src/data/analytics.ts`: constantes com os nomes dos eventos (`whatsapp_click`, `phone_click`, `quote_form_submit`, `map_click`, `social_click`, `section_view`)
+  - `src/hooks/useTrackSectionView.ts`: observa as seções (ids de `SECTION_IDS`) e dispara `section_view` uma vez por seção
   - `src/vite-env.d.ts` (ou equivalente): tipagem de `import.meta.env.VITE_GA_MEASUREMENT_ID` e de `window.gtag`/`window.dataLayer`
   - `.env.example`: documenta a variável `VITE_GA_MEASUREMENT_ID`
   - `src/main.tsx`: chama `initAnalytics` apenas quando `import.meta.env.PROD` e o ID existirem
@@ -29,7 +30,7 @@ Consulte [architecture.md](../../architecture.md).
 ## Reutilização
 
 - **Já existe algo parecido?** Não há nenhuma integração de analytics no projeto.
-- **Componentes/hooks/utils que serão usados:** `ContactLink`, `QuoteForm` e os links de WhatsApp gerados por `buildWhatsAppLink` (`src/lib/whatsapp.ts`) são os pontos onde os eventos serão disparados.
+- **Componentes/hooks/utils que serão usados:** `ContactLink`, `QuoteForm`, `MapEmbed`, `SocialLinks`/`SocialIcon`, os links de WhatsApp gerados por `buildWhatsAppLink` (`src/lib/whatsapp.ts`) e `SECTION_IDS` (`src/data/navigation.ts`) são os pontos onde os eventos serão disparados.
 - **Novos utilitários reutilizáveis que surgirão desta task:** `trackEvent()` em `src/lib/analytics.ts`.
 
 ## API
@@ -46,7 +47,7 @@ function trackEvent(event: AnalyticsEvent, params?: Record<string, string | numb
 
 - **Tipos em `src/domain/`:** `AnalyticsEvent`
 - **Conteúdo em `src/data/`:** `analytics.ts` (nomes dos eventos)
-- **Configuração:** ID de medição via variável de ambiente `VITE_GA_MEASUREMENT_ID` (nunca fixo no código). ID real: A definir (adicionar ao [TODO.md](../../../TODO.md), seção Publicação).
+- **Configuração:** ID de medição via variável de ambiente `VITE_GA_MEASUREMENT_ID` (nunca fixo no código). ID real: pendente no [TODO.md](../../../TODO.md), seção Publicação. Em produção, a variável é cadastrada nas Environment Variables do projeto no Vercel.
 
 ## Comportamento e estados
 
@@ -56,7 +57,10 @@ function trackEvent(event: AnalyticsEvent, params?: Record<string, string | numb
 - [ ] Clique em link de WhatsApp dispara `whatsapp_click`
 - [ ] Clique em link de telefone (`tel:`) dispara `phone_click`
 - [ ] Envio do formulário de orçamento dispara `quote_form_submit`
-- [ ] Consentimento de cookies (LGPD / Consent Mode): A definir
+- [ ] Clique no mapa / link "Como chegar" dispara `map_click`
+- [ ] Clique em rede social dispara `social_click` com o parâmetro `network` (ex.: `instagram`)
+- [ ] Rolagem até uma seção dispara `section_view` com o parâmetro `section` (ex.: `servicos`), **uma vez por seção por visita**, usando `IntersectionObserver` em um hook (`src/hooks/useTrackSectionView.ts`)
+- [ ] Consentimento de cookies: não será exibido aviso; o GA é carregado direto (decisão do cliente)
 
 ## Responsividade
 
@@ -81,7 +85,7 @@ Não se aplica. A integração não pode alterar a semântica, o foco nem o comp
 
 - Alterar layout, cores, textos ou estilos de qualquer seção ou componente
 - Alterar `index.html` além do estritamente necessário (as meta tags de SEO/Open Graph ficam como estão)
-- Banner de cookies / tela de consentimento (se necessário, será outra task)
+- Banner de cookies / tela de consentimento (decidido que não haverá)
 - Google Tag Manager, Meta Pixel ou outras ferramentas de rastreamento
 - Configuração da conta/propriedade no painel do Google Analytics
 - Adicionar React Router ou rastreamento de mudança de rota (o site tem uma página só)

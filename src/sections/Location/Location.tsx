@@ -17,15 +17,16 @@ export function Location() {
             eyebrow={locationSection.eyebrow}
             title={locationSection.title}
             description={locationSection.description}
+            align="responsive"
           />
-          <ul className="mt-8 flex flex-col gap-4">
+          <ul className="mx-auto mt-8 flex max-w-xl flex-col gap-4 lg:max-w-none">
             {details.map(({ id, ...detail }) => (
               <li key={id}>
                 <ContactCard {...detail} />
               </li>
             ))}
           </ul>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
             <Button href={directions.href} size="lg">
               <Navigation size={18} aria-hidden="true" />
               {directions.label}

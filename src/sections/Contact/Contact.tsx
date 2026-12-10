@@ -16,7 +16,7 @@ export function Contact() {
           align="center"
           className="max-w-4xl"
         />
-        <ul className="mt-12 grid divide-y divide-primary-soft border-y border-primary-soft md:grid-cols-3 md:divide-x md:divide-y-0">
+        <ul className="mt-12 grid divide-y divide-primary-soft border-y border-primary-soft lg:grid-cols-3 lg:divide-x lg:divide-y-0">
           {contactChannels.map(({ id, ...channel }) => (
             <li key={id}>
               <ContactCard {...channel} variant="plain" />

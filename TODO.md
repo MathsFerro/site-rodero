@@ -32,5 +32,7 @@ Pendências de conteúdo da Rodero. As informações já confirmadas ficam em [i
 - [ ] Imagem para compartilhamento (Open Graph, 1200×630)
 
 ## Publicação
-- [ ] Domínio
-- [ ] Hospedagem (A definir)
+- [x] Domínio: roderoinformatica.com
+- [x] Hospedagem: Vercel (plano gratuito, conta do desenvolvedor)
+- [ ] Configurar o domínio no Vercel e o DNS no registrador (ver `docs/tasks/deploy/001-publicar-site-no-vercel.md`)
+- [ ] ID de medição do Google Analytics 4 (formato `G-XXXXXXXXXX`), criado em analytics.google.com com a conta Google da Rodero; configurar como `VITE_GA_MEASUREMENT_ID` no Vercel (ver `docs/tasks/analytics/001-configurar-google-analytics.md`)

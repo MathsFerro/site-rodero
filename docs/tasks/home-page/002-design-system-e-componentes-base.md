@@ -22,8 +22,8 @@ Definir a identidade visual própria da Rodero (cores e fontes) como tokens do T
 | `primary-soft` | `#E8F0FC` | Fundos suaves e bordas |
 | `accent` | `#5CB3FF` | Azul-claro de detalhe em fundo escuro (títulos pequenos, indicadores) |
 | `accent-dark` | `#3A9BF0` | Hover de `accent` |
-| `ink` | `#0B1F3A` | Azul-marinho: topbar, header, hero, bloco de orçamento e rodapé |
-| `ink-soft` | `#12305A` | Variação do azul-marinho |
+| `ink` | `#163A6E` | Azul-marinho: topbar, header, hero, bloco de orçamento e rodapé |
+| `ink-soft` | `#1F4C8F` | Variação do azul-marinho |
 | `surface` | `#F2F6FC` | Fundo azulado claro das seções alternadas |
 | `content` | `#1C2B3F` | Texto principal |
 | `muted` | `#5A6B82` | Texto secundário |
@@ -130,6 +130,8 @@ type IconCircleProps = {
 - `setup-projeto/001-configurar-projeto`
 
 ## Notas da implementação
+
+- Azuis escuros clareados a pedido: `ink` #0B1F3A → #163A6E e `ink-soft` #12305A → #1F4C8F; degradê do hero termina em `primary`. Contraste sobre `ink`: branco 11,26 · muted-light 6,30 · accent 5,01.
 
 - Tokens em `@theme` (`src/styles/index.css`), incluindo `muted-light` (texto em fundo escuro) e `spacing-header`.
 - `Button` renderiza `<a>` quando recebe `href`; links externos ganham `target="_blank"` e `rel` via `src/lib/links.ts`.

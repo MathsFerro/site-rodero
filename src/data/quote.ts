@@ -1,5 +1,11 @@
 import type { QuoteFormContent } from '@/domain/quote';
 import { whatsappLink } from './contact';
+import { serviceTitles } from './services';
+
+const OTHER_SERVICE = 'Outro';
+const OTHER_EQUIPMENT = 'Outro';
+
+export const quoteServiceOptions = [...serviceTitles, OTHER_SERVICE];
 
 // TODO: ver TODO.md (textos definitivos)
 export const quoteSection = {
@@ -16,8 +22,12 @@ export const quoteForm: QuoteFormContent = {
   serviceLabel: 'Serviço',
   equipmentLabel: 'Equipamento',
   placeholder: 'Selecione',
-  equipmentOptions: ['Computador', 'Notebook', 'Impressora', 'Outro'],
+  equipmentOptions: ['Computador', 'Notebook', 'Impressora', OTHER_EQUIPMENT],
   submitLabel: 'Pedir orçamento',
-  buildMessage: (service, equipment) =>
-    `Olá, Rodero! Gostaria de um orçamento de ${service.toLowerCase()} para ${equipment.toLowerCase()}.`,
+  buildMessage: (service, equipment) => {
+    const serviceText = service === OTHER_SERVICE ? 'outro serviço' : service.toLowerCase();
+    const equipmentText =
+      equipment === OTHER_EQUIPMENT ? 'outro equipamento' : equipment.toLowerCase();
+    return `Olá, Rodero! Gostaria de um orçamento de ${serviceText} para ${equipmentText}.`;
+  },
 };

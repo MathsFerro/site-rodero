@@ -1,3 +1,4 @@
+import { Analytics } from '@vercel/analytics/react';
 import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
@@ -42,6 +43,7 @@ export function App() {
         socialLinks={contact.socialLinks}
       />
       <FloatingWhatsApp href={whatsappLink} label={floatingWhatsAppLabel} />
+      <Analytics />
     </>
   );
 }
