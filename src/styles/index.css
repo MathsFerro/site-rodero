@@ -1,0 +1,46 @@
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/sora';
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #1f5fd6;
+  --color-primary-dark: #174aa8;
+  --color-primary-soft: #e8f0fc;
+  --color-accent: #5cb3ff;
+  --color-accent-dark: #3a9bf0;
+  --color-ink: #0b1f3a;
+  --color-ink-soft: #12305a;
+  --color-surface: #f2f6fc;
+  --color-content: #1c2b3f;
+  --color-muted: #5a6b82;
+  --color-muted-light: #b4c3d9;
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-heading: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+
+  --spacing-header: 4.5rem;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-content antialiased;
+  }
+
+  section[id] {
+    scroll-margin-top: var(--spacing-header);
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-accent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}

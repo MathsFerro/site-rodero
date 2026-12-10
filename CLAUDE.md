@@ -30,6 +30,8 @@ Em resumo: tudo deve ser componentizável e reutilizável, sem código duplicado
 - Cada componente do site é criado a partir de uma task em `docs/tasks/<feature>/NNN-descricao-curta.md`.
 - O modelo é [docs/tasks/_template.md](docs/tasks/_template.md). Use a skill `/new-task` para criar uma task a partir dele.
 - Ao implementar uma task, siga os critérios de aceite dela e preencha "Notas da implementação" ao concluir.
+- Informações da empresa (endereço, serviços, contatos) ficam no [info.md](info.md); mantenha `src/data/` em sincronia com ele.
+- Pendências de conteúdo da Rodero (logo, contatos, textos, fotos) estão no [TODO.md](TODO.md). Até chegarem, use placeholders em `src/data/`.
 
 ## Stack
 
