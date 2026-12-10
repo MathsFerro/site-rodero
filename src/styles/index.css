@@ -14,11 +14,52 @@
   --color-content: #1c2b3f;
   --color-muted: #5a6b82;
   --color-muted-light: #b4c3d9;
+  --color-whatsapp: #25d366;
 
   --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-heading: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
 
   --spacing-header: 4.5rem;
+
+  --animate-soft-ping: soft-ping 4s cubic-bezier(0, 0, 0.2, 1) infinite;
+  --animate-wiggle: wiggle 6s ease-in-out infinite;
+
+  /* Pulso: expande no primeiro terço do ciclo e fica parado no resto. */
+  @keyframes soft-ping {
+    0% {
+      transform: scale(1);
+      opacity: 0.35;
+    }
+    35%,
+    100% {
+      transform: scale(1.6);
+      opacity: 0;
+    }
+  }
+
+  /* Chacoalhada: parado a maior parte do tempo, balança no fim do ciclo. */
+  @keyframes wiggle {
+    0%,
+    86%,
+    100% {
+      transform: rotate(0deg);
+    }
+    88% {
+      transform: rotate(-14deg);
+    }
+    90% {
+      transform: rotate(12deg);
+    }
+    92% {
+      transform: rotate(-10deg);
+    }
+    94% {
+      transform: rotate(6deg);
+    }
+    96% {
+      transform: rotate(-3deg);
+    }
+  }
 }
 
 @layer base {

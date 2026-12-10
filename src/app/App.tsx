@@ -1,8 +1,9 @@
+import { FloatingWhatsApp } from '@/components/FloatingWhatsApp';
 import { Footer } from '@/components/layout/Footer';
 import { Header } from '@/components/layout/Header';
 import { SkipLink } from '@/components/layout/SkipLink';
 import { about } from '@/data/about';
-import { allContactDetails, contact } from '@/data/contact';
+import { allContactDetails, contact, floatingWhatsAppLabel, whatsappLink } from '@/data/contact';
 import { headerCta } from '@/data/cta';
 import { credits, footerContent } from '@/data/footer';
 import { navigation, SECTION_IDS } from '@/data/navigation';
@@ -40,6 +41,7 @@ export function App() {
         contactChannels={allContactDetails}
         socialLinks={contact.socialLinks}
       />
+      <FloatingWhatsApp href={whatsappLink} label={floatingWhatsAppLabel} />
     </>
   );
 }

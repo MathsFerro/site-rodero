@@ -42,6 +42,8 @@ export function whatsappLinkFor(subject: string): string {
   );
 }
 
+export const floatingWhatsAppLabel = 'Conversar com a Rodero no WhatsApp';
+
 export const phoneLink = `tel:+55${contact.phone.replace(/\D/g, '')}`;
 export const emailLink = `mailto:${contact.email}`;
 

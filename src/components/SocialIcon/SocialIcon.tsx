@@ -1,5 +1,5 @@
-import { MessageCircle } from 'lucide-react';
 import type { SocialNetwork } from '@/domain/contact';
+import { WhatsAppIcon } from '../WhatsAppIcon';
 
 type SocialIconProps = {
   network: SocialNetwork;
@@ -29,7 +29,7 @@ function FacebookGlyph() {
 }
 
 export function SocialIcon({ network, size = 20 }: SocialIconProps) {
-  if (network === 'whatsapp') return <MessageCircle size={size} aria-hidden="true" />;
+  if (network === 'whatsapp') return <WhatsAppIcon size={size} />;
 
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" aria-hidden="true">
