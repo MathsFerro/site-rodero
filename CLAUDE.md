@@ -17,9 +17,19 @@ Site institucional da **Rodero**, uma assistência técnica de informática.
 
 ## Arquitetura
 
-**Leia [.claude/docs/architecture.md](.claude/docs/architecture.md) antes de criar ou alterar código.** Lá estão as camadas, a estrutura de pastas, as regras de dependência e as práticas de Clean Code do projeto.
+**Leia [docs/architecture.md](docs/architecture.md) antes de criar ou alterar código.** Lá estão as camadas, a estrutura de pastas, as regras de dependência e as práticas de Clean Code do projeto.
 
 Em resumo: tudo deve ser componentizável e reutilizável, sem código duplicado e sem arquivos enormes.
+
+## Agents
+
+- **frontend-react** ([.claude/agents/frontend-react.md](.claude/agents/frontend-react.md)): especialista em React/TypeScript/Tailwind. Use para criar, alterar, refatorar ou revisar componentes, seções, páginas, hooks e estilos.
+
+## Tasks
+
+- Cada componente do site é criado a partir de uma task em `docs/tasks/<feature>/NNN-descricao-curta.md`.
+- O modelo é [docs/tasks/_template.md](docs/tasks/_template.md). Use a skill `/new-task` para criar uma task a partir dele.
+- Ao implementar uma task, siga os critérios de aceite dela e preencha "Notas da implementação" ao concluir.
 
 ## Stack
 
