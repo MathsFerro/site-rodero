@@ -55,5 +55,3 @@ export const serviceLinks: NavItem[] = services.map((service) => ({
   label: service.title,
   href: `#${SECTION_IDS.services}`,
 }));
-
-export const serviceTitles = services.map((service) => service.title);

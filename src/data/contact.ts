@@ -5,7 +5,7 @@ import { buildMapSearchUrl } from '@/lib/maps';
 import { buildWhatsAppLink } from '@/lib/whatsapp';
 
 export const contact: ContactInfo = {
-  // TODO: ver TODO.md (horário e Facebook ainda são provisórios)
+  // TODO: ver TODO.md (Facebook ainda é provisório)
   phone: '(11) 9 9187-4978',
   whatsapp: '5511991874978',
   whatsappMessage: 'Olá, Rodero! Gostaria de solicitar um orçamento.',
@@ -19,7 +19,7 @@ export const contact: ContactInfo = {
     state: 'SP',
     zipCode: '03356-000',
   },
-  businessHours: 'Seg. a sex. 9h às 18h · Sáb. 9h às 13h',
+  businessHours: 'Seg. a sex. 8h30 às 18h · Sáb. 9h às 12h',
   socialLinks: [
     {
       network: 'instagram',

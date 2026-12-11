@@ -1,11 +1,16 @@
 import type { QuoteFormContent } from '@/domain/quote';
 import { whatsappLink } from './contact';
-import { serviceTitles } from './services';
 
 const OTHER_SERVICE = 'Outro';
 const OTHER_EQUIPMENT = 'Outro';
 
-export const quoteServiceOptions = [...serviceTitles, OTHER_SERVICE];
+export const quoteServiceOptions = [
+  'Conserto',
+  'Limpeza',
+  'Formatação',
+  'Troca de Peças',
+  OTHER_SERVICE,
+] as const;
 
 // TODO: ver TODO.md (textos definitivos)
 export const quoteSection = {

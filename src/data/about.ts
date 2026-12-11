@@ -1,4 +1,4 @@
-import { BadgeCheck, MessageCircle, Search } from 'lucide-react';
+import { BadgeCheck, Search, Timer } from 'lucide-react';
 import type { Feature } from '@/domain/feature';
 import { whatsappLink } from './contact';
 import { SECTION_IDS } from './navigation';
@@ -22,10 +22,11 @@ export const aboutFeatures: Feature[] = [
     link: { label: 'Saiba mais', href: `#${SECTION_IDS.services}` },
   },
   {
-    id: 'orcamento',
-    icon: MessageCircle,
-    title: 'Orçamento sem compromisso',
-    description: 'Você só aprova o serviço depois de saber exatamente quanto vai custar.',
+    id: 'agilidade',
+    icon: Timer,
+    title: 'Atendimento ágil',
+    description:
+      'Prazos claros e acompanhamento do início ao fim, para você não ficar sem seu equipamento.',
     link: { label: 'Pedir orçamento', href: whatsappLink },
   },
   {

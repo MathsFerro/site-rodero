@@ -43,9 +43,18 @@ Fonte de verdade das informações da empresa. Ao mudar algo aqui, atualize tamb
 | Telefone | (11) 9 9187-4978 |
 | WhatsApp | (11) 9 9187-4978 (mesmo número do telefone) |
 | E-mail | roberto@roderoinformatica.com |
-| Horário de atendimento | A definir (o site usa provisoriamente: seg. a sex. 9h às 18h · sáb. 9h às 13h) |
+| Horário de atendimento | Segunda a sexta, das 8h30 às 18h · Sábado, das 9h às 12h |
 | Instagram | [@tecnicorodero](https://www.instagram.com/tecnicorodero/) |
 | Facebook | A definir |
+
+## Atendimento
+
+| Item | Valor |
+|---|---|
+| Orçamento | **Cobrado** (não é gratuito nem "sem compromisso") |
+| Valor do orçamento | A definir (ver [TODO.md](TODO.md)) |
+
+- O site **não** deve anunciar orçamento grátis ou sem compromisso.
 
 ## Identidade visual
 

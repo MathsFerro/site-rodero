@@ -14,9 +14,12 @@ Pendências de conteúdo da Rodero. As informações já confirmadas ficam em [i
 - [x] Endereço (Av. Doutor Eduardo Cotching, 1119 - Vila Formosa) e mapa na seção "Como chegar?"
 - [x] Complemento (Loja 01) e CEP (03356-000) confirmados
 - [ ] Chave da Google Maps Embed API (`VITE_GOOGLE_MAPS_API_KEY` no `.env`; ver `.env.example`). Sem ela, o mapa usa o embed público
-- [ ] Horário de atendimento
+- [x] Horário de atendimento: seg. a sex. 8h30 às 18h · sáb. 9h às 12h
 - [x] Instagram: https://www.instagram.com/tecnicorodero/
 - [ ] Facebook (ou remover o ícone do site, se não houver página)
+
+## Atendimento
+- [ ] Valor do orçamento e se ele é abatido do serviço quando o cliente aprova o conserto (ver [info.md](info.md))
 
 ## Conteúdo
 - [ ] Textos do hero (um por slide do carrossel)

@@ -6,7 +6,7 @@
 
 ## Descrição
 
-Apresenta a Rodero: título, texto curto, lista de diferenciais com ícone (ex.: diagnóstico preciso, orçamento sem compromisso, garantia, atendimento rápido), botão e uma imagem ao lado.
+Apresenta a Rodero: título, texto curto, lista de diferenciais com ícone (ex.: diagnóstico preciso, atendimento ágil, garantia), botão e uma imagem ao lado.
 
 ## Design de referência
 

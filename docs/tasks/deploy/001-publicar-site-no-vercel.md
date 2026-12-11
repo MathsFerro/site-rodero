@@ -6,7 +6,7 @@
 
 ## Descrição
 
-Publicar o site da Rodero (aplicação Vite estática) no Vercel, no domínio `roderoinformatica.com`, conectado ao repositório GitHub `MathsFerro/site-rodero`. A branch `main` gera o deploy de produção automaticamente, e cada branch/PR gera uma URL de preview.
+Publicar o site da Rodero (aplicação Vite estática) no Vercel, no domínio `roderoinformatica.com`, conectado ao repositório GitHub `MathsFerro/site-rodero`. A branch `master` gera o deploy de produção automaticamente, e cada branch/PR gera uma URL de preview.
 
 ## Design de referência
 
@@ -54,7 +54,7 @@ Não se aplica.
 
 ## Comportamento e estados
 
-- [ ] Push na `main` gera deploy de produção automaticamente
+- [ ] Push na `master` gera deploy de produção automaticamente
 - [ ] Push em outras branches / PRs gera deploy de preview com URL própria
 - [ ] Build com erro não substitui a versão em produção
 - [ ] Site servido com HTTPS (certificado automático do Vercel)
@@ -112,7 +112,7 @@ Não se aplica (sem mudança de interface). O site publicado deve manter a semâ
 ### Passo a passo (manual, na conta Vercel do desenvolvedor)
 
 1. Em vercel.com → **Add New → Project**, importar o repositório GitHub `MathsFerro/site-rodero`.
-2. Conferir o preset **Vite**, o build `npm run build` e a saída `dist`. Production branch: `main`.
+2. Conferir o preset **Vite**, o build `npm run build` e a saída `dist`. Production branch: `master`.
 3. Em **Settings → Environment Variables**, cadastrar `VITE_GOOGLE_MAPS_API_KEY` (Production e Preview), se houver chave. Restringir a chave no Google Cloud a `roderoinformatica.com/*` e `*.vercel.app/*`.
 4. **Deploy** e conferir a URL `*.vercel.app` em 360, 768, 1024 e 1440px.
 5. Em **Settings → Domains**, adicionar `roderoinformatica.com` e `www.roderoinformatica.com`. Escolher o principal (sugestão: sem `www`) e deixar o outro redirecionando.
