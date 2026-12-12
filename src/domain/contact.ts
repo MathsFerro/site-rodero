@@ -18,13 +18,26 @@ export type Address = {
   zipCode: string;
 };
 
+export type WeekDay =
+  'Monday' | 'Tuesday' | 'Wednesday' | 'Thursday' | 'Friday' | 'Saturday' | 'Sunday';
+
+export type OpeningHours = {
+  days: WeekDay[];
+  /** Formato HH:mm (24h). */
+  opens: string;
+  closes: string;
+};
+
 export type ContactInfo = {
   phone: string;
   whatsapp: string;
   whatsappMessage: string;
   email: string;
   address: Address;
+  /** Texto exibido no site. Mantenha em sincronia com `openingHours`. */
   businessHours: string;
+  /** Versão estruturada do horário, usada nos dados estruturados (SEO). */
+  openingHours: OpeningHours[];
   socialLinks: SocialLink[];
 };
 

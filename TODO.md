@@ -39,3 +39,11 @@ Pendências de conteúdo da Rodero. As informações já confirmadas ficam em [i
 - [x] Hospedagem: Vercel (plano gratuito, conta do desenvolvedor)
 - [ ] Configurar o domínio no Vercel e o DNS no registrador (ver `docs/tasks/deploy/001-publicar-site-no-vercel.md`)
 - [ ] ID de medição do Google Analytics 4 (formato `G-XXXXXXXXXX`), criado em analytics.google.com com a conta Google da Rodero; configurar como `VITE_GA_MEASUREMENT_ID` no Vercel (ver `docs/tasks/analytics/001-configurar-google-analytics.md`)
+
+## SEO
+
+- [ ] Imagem de compartilhamento definitiva (`public/og-image.png`, 1200×630); a atual é um placeholder
+- [ ] Bairros atendidos e coordenadas (latitude/longitude) para os dados estruturados (`src/data/seo.ts`)
+- [ ] Verificar o domínio no Google Search Console e enviar `https://www.roderoinformatica.com/sitemap.xml`
+- [ ] Criar/reivindicar o Perfil da Empresa no Google (endereço, telefone e horário idênticos aos do site)
+- [ ] Depois do deploy, validar o JSON-LD em https://search.google.com/test/rich-results e medir o Lighthouse mobile

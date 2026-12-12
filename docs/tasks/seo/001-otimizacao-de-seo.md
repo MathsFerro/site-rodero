@@ -2,7 +2,7 @@
 
 ## Status
 
-- [x] A fazer · [ ] Em andamento · [ ] Em revisão · [ ] Concluída
+- [ ] A fazer · [ ] Em andamento · [x] Em revisão · [ ] Concluída
 
 ## Descrição
 
@@ -61,14 +61,14 @@ function buildLocalBusinessSchema(input: {
 
 ## Comportamento e estados
 
-- [ ] HTML entregue ao Google já contém o conteúdo da home (prerender), não só `<div id="root">`
-- [ ] JSON-LD presente no HTML do build e válido
-- [ ] `robots.txt` e `sitemap.xml` acessíveis na raiz do site
-- [ ] URL canônica única: `https://www.roderoinformatica.com/` (com `www` e barra final, igual em canonical, `og:url`, sitemap e JSON-LD)
-- [ ] Revisão de conteúdo: um único `h1` com serviço + região; `h2`/`h3` descritivos com termos que o cliente busca ("conserto de notebook", "formatação de computador", "manutenção de impressora")
+- [x] HTML entregue ao Google já contém o conteúdo da home (prerender), não só `<div id="root">`
+- [x] JSON-LD presente no HTML do build e válido
+- [x] `robots.txt` e `sitemap.xml` acessíveis na raiz do site
+- [x] URL canônica única: `https://www.roderoinformatica.com/` (com `www` e barra final, igual em canonical, `og:url`, sitemap e JSON-LD)
+- [x] Revisão de conteúdo: um único `h1` com serviço + região; `h2`/`h3` descritivos com termos que o cliente busca ("conserto de notebook", "formatação de computador", "manutenção de impressora")
 - [ ] `alt` descritivo em todas as imagens; nomes de arquivo de imagem descritivos
 - [ ] Core Web Vitals: imagens `.webp` com `width`/`height`, `loading="lazy"` fora da dobra, `fetchpriority="high"` na imagem principal do hero, fontes com `font-display: swap`
-- [ ] Links externos (WhatsApp, redes sociais) com `rel="noopener"`; telefone com `tel:`
+- [x] Links externos (WhatsApp, redes sociais) com `rel="noopener"`; telefone com `tel:`
 
 ## Responsividade
 
@@ -87,17 +87,17 @@ function buildLocalBusinessSchema(input: {
 
 ## Critérios de aceite
 
-- [ ] Respeita as camadas e regras de dependência do architecture.md
-- [ ] Sem código duplicado; dados do negócio vêm de `site.ts`/`contact.ts`/`services.ts`
-- [ ] Funções com até ~30 linhas, tipadas, sem `any`
-- [ ] Conteúdo de SEO vindo de `src/data/seo.ts`
-- [ ] `index.html` com canonical, `og:url`, `og:image`, Twitter Card e `meta robots`
+- [x] Respeita as camadas e regras de dependência do architecture.md
+- [x] Sem código duplicado; dados do negócio vêm de `site.ts`/`contact.ts`/`services.ts`
+- [x] Funções com até ~30 linhas, tipadas, sem `any`
+- [x] Conteúdo de SEO vindo de `src/data/seo.ts`
+- [x] `index.html` com canonical, `og:url`, `og:image`, Twitter Card e `meta robots`
 - [ ] JSON-LD `LocalBusiness` válido no [Teste de resultados avançados](https://search.google.com/test/rich-results) e no validator.schema.org
-- [ ] `robots.txt` e `sitemap.xml` em `public/` e presentes no `dist/` após o build
-- [ ] HTML do `dist/index.html` contém o texto da home (prerender)
+- [x] `robots.txt` e `sitemap.xml` em `public/` e presentes no `dist/` após o build
+- [x] HTML do `dist/index.html` contém o texto da home (prerender)
 - [ ] Lighthouse (mobile): SEO ≥ 95, Performance ≥ 90, Acessibilidade ≥ 95
-- [ ] Pendências novas (bairros atendidos, imagem OG, coordenadas) registradas no `TODO.md`
-- [ ] `npm run lint` e `npm run build` sem erros
+- [x] Pendências novas (bairros atendidos, imagem OG, coordenadas) registradas no `TODO.md`
+- [x] `npm run lint` e `npm run build` sem erros
 
 ## Fora do escopo
 
@@ -116,4 +116,12 @@ function buildLocalBusinessSchema(input: {
 
 ## Notas da implementação
 
-A definir.
+Implementado sem plugin de prerender de terceiros, usando só o React/Vite já instalados:
+
+- **Prerender:** `npm run build` roda o build do cliente, um build SSR de `src/entry-server.tsx` (em `dist-ssr/`, ignorado no git) e `scripts/prerender.mjs`, que injeta no `dist/index.html` o HTML renderizado da home e as tags de SEO. `src/main.tsx` usa `hydrateRoot` quando o HTML já vem preenchido e `createRoot` no `npm run dev`. Verificado em Edge headless: sem erros de hidratação.
+- **Fonte única:** título, description, h1, canonical, imagem OG e região vêm de `src/data/seo.ts`; o JSON-LD (`ComputerStore`, com endereço, telefone, horário, serviços e redes) é montado por `src/lib/structuredData.ts` a partir de `site`, `contact` e `services`; as tags do head por `src/lib/seoHead.ts`. No `index.html` ficou só um `<title>` provisório (usado no dev) e o marcador `<!--seo-head-->`.
+- **Horário estruturado:** `contact.openingHours` foi adicionado ao lado de `contact.businessHours` (texto exibido). Ao mudar o horário, altere os dois.
+- **Headings:** `h1` único e `sr-only` "Conserto de notebook, computador e impressora em São Paulo" (aprovado pelo usuário); título da seção de serviços passou a "Tudo o que seu computador, notebook ou impressora precisa". Não há `<img>` no site hoje, então não havia `alt` a revisar (o `HeroSlide` já exige `imageAlt`).
+- **Arquivos estáticos:** `public/robots.txt`, `public/sitemap.xml` e `public/og-image.png` (1200×630, **placeholder** gerado com a identidade da Rodero; trocar pela definitiva).
+- **Facebook** (link provisório `https://facebook.com/`) é omitido do `sameAs` do JSON-LD até haver URL real.
+- **Pendente:** medir Lighthouse (mobile) no site publicado; validar o JSON-LD em search.google.com/test/rich-results após o deploy; passos manuais fora do escopo (Search Console, Perfil da Empresa no Google) listados no TODO.md.

@@ -1,5 +1,5 @@
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import { App } from '@/app/App';
 import '@/styles/index.css';
 
@@ -9,8 +9,15 @@ if (!rootElement) {
   throw new Error('Elemento #root não encontrado no index.html');
 }
 
-createRoot(rootElement).render(
+const app = (
   <StrictMode>
     <App />
-  </StrictMode>,
+  </StrictMode>
 );
+
+// Em produção o HTML vem pré-renderizado (ver scripts/prerender.mjs); em dev o #root está vazio.
+if (rootElement.hasChildNodes()) {
+  hydrateRoot(rootElement, app);
+} else {
+  createRoot(rootElement).render(app);
+}

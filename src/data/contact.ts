@@ -20,6 +20,14 @@ export const contact: ContactInfo = {
     zipCode: '03356-000',
   },
   businessHours: 'Seg. a sex. 8h30 às 18h · Sáb. 9h às 12h',
+  openingHours: [
+    {
+      days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: '08:30',
+      closes: '18:00',
+    },
+    { days: ['Saturday'], opens: '09:00', closes: '12:00' },
+  ],
   socialLinks: [
     {
       network: 'instagram',

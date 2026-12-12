@@ -46,7 +46,7 @@ export const services: Service[] = [
 
 export const servicesSection = {
   eyebrow: 'Serviços',
-  title: 'Tudo o que seu equipamento precisa',
+  title: 'Tudo o que seu computador, notebook ou impressora precisa',
   description: 'Consertos e manutenções com transparência no orçamento e garantia no serviço.',
   ctaLabel: 'Solicitar orçamento',
 } as const;
